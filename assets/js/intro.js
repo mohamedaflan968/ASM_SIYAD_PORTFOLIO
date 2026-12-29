@@ -24,12 +24,12 @@
   const STORAGE_KEY = 'ms_portfolio_intro_played';
 
   /* ======================= COPY ======================= */
-  const BRAND = 'MOHAMED SIYAD';
-  const ROLE = 'QUANTITY SURVEYOR &amp; ESTIMATOR';
+  const BRAND = 'MOHAMED SIYAD ABDUL SALAM';
+  const ROLE = 'PROFESSIONAL QUANTITY SURVEYOR';
   const HEADLINE_A = 'BUILDING';
   const HEADLINE_B = 'THE FUTURE';
   const KICKER = 'Site in progress';
-  const SUBLINE = 'Constructing the experience &mdash; one detail at a time';
+  const SUBLINE = 'Delivering accuracy, cost control &amp; commercial excellence';
   const PHASES = [
     [0, 'Site preparation'],
     [850, 'Foundation &amp; ground works'],
@@ -499,32 +499,4 @@
   else document.addEventListener('DOMContentLoaded', start);
 })();
 
-// Disable right click
-document.addEventListener("contextmenu", function(e){
-    e.preventDefault();
-});
 
-// Disable developer shortcuts
-document.addEventListener("keydown", function(e){
-
-    // F12
-    if(e.key === "F12"){
-        e.preventDefault();
-    }
-
-    // Ctrl + Shift + I (Inspect)
-    if(e.ctrlKey && e.shiftKey && e.key === "I"){
-        e.preventDefault();
-    }
-
-    // Ctrl + Shift + J (Console)
-    if(e.ctrlKey && e.shiftKey && e.key === "J"){
-        e.preventDefault();
-    }
-
-    // Ctrl + U (View Source)
-    if(e.ctrlKey && e.key === "u"){
-        e.preventDefault();
-    }
-
-});

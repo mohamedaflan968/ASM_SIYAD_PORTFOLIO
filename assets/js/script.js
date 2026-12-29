@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Mohamed Siyad | Quantity Surveyor & Estimator - Main Script
+   Mohamed Siyad Abdul Salam | Professional Quantity Surveyor - Main Script
    ========================================================================== */
 (function () {
   'use strict';
@@ -60,7 +60,7 @@
   });
 
   function updateActiveLink() {
-    const pos = window.scrollY + 120;
+    const pos = window.scrollY + 140;
     let currentId = '';
     sections.forEach(function (sec) {
       if (sec.offsetTop <= pos) currentId = sec.id;
@@ -75,7 +75,7 @@
   const collapseEl = $('#navMenu');
   navLinks.forEach(function (link) {
     link.addEventListener('click', function () {
-      if (collapseEl && collapseEl.classList.contains('show')) {
+      if (collapseEl && collapseEl.classList.contains('show') && window.bootstrap) {
         bootstrap.Collapse.getOrCreateInstance(collapseEl).hide();
       }
     });
@@ -96,65 +96,20 @@
     requestAnimationFrame(step);
   }
 
-  /* ---------- Skill bars animation ---------- */
-  function animateSkills() {
-    $$('.skill-bar').forEach(function (bar) {
-      if (!bar.dataset.done) {
-        bar.style.width = bar.dataset.width + '%';
-        bar.dataset.done = 'true';
-      }
-    });
-  }
-
-  /* ---------- IntersectionObserver: counters + skill bars ---------- */
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
-        $$('.counter', entry.target).forEach(animateCounter);
-        animateSkills();
+        $$('.counter', entry.target).forEach(function (el) {
+          if (!el.dataset.done) { el.dataset.done = '1'; animateCounter(el); }
+        });
         io.unobserve(entry.target);
       });
     }, { threshold: 0.3 });
-    const statTarget = $('#about .stats-row');
-    const skillTarget = $('#skills');
-    if (statTarget) io.observe(statTarget);
-    if (skillTarget) io.observe(skillTarget);
+    $$('.stats-row').forEach(function (row) { io.observe(row); });
   } else {
     $$('.counter').forEach(animateCounter);
-    animateSkills();
   }
-
-  /* ---------- Gallery filtering ---------- */
-  const filterBtns = $$('#galleryFilters .filter-btn');
-  const galleryItems = $$('#galleryGrid .gallery-item');
-
-  filterBtns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      filterBtns.forEach(function (b) { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
-      btn.classList.add('active');
-      btn.setAttribute('aria-pressed', 'true');
-      const filter = btn.dataset.filter;
-
-      galleryItems.forEach(function (item) {
-        const match = filter === 'all' || item.dataset.category === filter;
-        item.classList.toggle('hide', !match);
-      });
-      if (window.AOS) AOS.refresh();
-    });
-  });
-
-  /* ---------- Gallery lightbox ---------- */
-  const lightboxImg = $('#lightboxImg');
-  $$('.gallery-thumb').forEach(function (thumb) {
-    thumb.addEventListener('click', function () {
-      const img = thumb.querySelector('img');
-      if (lightboxImg && img) {
-        lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt || 'Gallery image';
-      }
-    });
-  });
 
   /* ---------- Contact form validation + mailto ---------- */
   const form = $('#contactForm');
@@ -183,16 +138,13 @@
     }
 
     [nameField, emailField, subjectField, messageField].forEach(function (field) {
-      if (field) {
-        field.addEventListener('input', function () { field.classList.remove('is-invalid'); });
-      }
+      if (field) field.addEventListener('input', function () { field.classList.remove('is-invalid'); });
     });
 
     function showAlert(type, msg) {
       if (!alertBox) return;
       alertBox.className = 'form-alert show ' + type;
       alertBox.textContent = msg;
-      alertBox.setAttribute('role', 'alert');
     }
 
     form.addEventListener('submit', function (e) {
@@ -207,8 +159,7 @@
         '\nEmail: ' + emailField.value.trim() +
         '\n\n' + messageField.value.trim()
       );
-      const mailto = 'mailto:mohammedsiyad3595@gmail.com?subject=' + subject + '&body=' + body;
-      window.location.href = mailto;
+      window.location.href = 'mailto:mohammedsiyad3595@gmail.com?subject=' + subject + '&body=' + body;
       showAlert('success', 'Opening your email app... Your message draft is ready to send.');
       form.reset();
     });
@@ -218,33 +169,3 @@
   const yearEl = $('#year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 })();
-
-// Disable right click
-document.addEventListener("contextmenu", function(e){
-    e.preventDefault();
-});
-
-// Disable developer shortcuts
-document.addEventListener("keydown", function(e){
-
-    // F12
-    if(e.key === "F12"){
-        e.preventDefault();
-    }
-
-    // Ctrl + Shift + I (Inspect)
-    if(e.ctrlKey && e.shiftKey && e.key === "I"){
-        e.preventDefault();
-    }
-
-    // Ctrl + Shift + J (Console)
-    if(e.ctrlKey && e.shiftKey && e.key === "J"){
-        e.preventDefault();
-    }
-
-    // Ctrl + U (View Source)
-    if(e.ctrlKey && e.key === "u"){
-        e.preventDefault();
-    }
-
-});
